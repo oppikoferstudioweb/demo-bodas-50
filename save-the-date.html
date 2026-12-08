@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Reserve esta Data • Antônio &amp; Clarice (50 Anos)</title>
+    <meta name="description" content="Save the Date — 17 de Abril de 2027. Reserve esta data para celebrar as Bodas de Ouro de Antônio & Clarice.">
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Reserve esta Data • 17 Abr 2027 · Antônio &amp; Clarice">
+    <meta property="og:description" content="50 anos de história. Salve esta data na sua agenda — em breve enviaremos o convite oficial.">
+    <meta property="og:image" content="https://demo-bodas-50.vercel.app/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Favicon Monograma Ouro -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F172A' stroke='%23C9A34E' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='21' fill='%23EAD189' text-anchor='middle' font-weight='bold'%3E50%3C/text%3E%3C/svg%3E">
+
+    <!-- Tipografia Exclusiva Bodas: Cinzel + DM Serif Display + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome & Canvas Confetti -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bodas: {
+                            obsidian: '#0F172A',
+                            espresso: '#18243E',
+                            ivory: '#FBF9F5',
+                            cream: '#EFECE3',
+                            gold: '#C9A34E',
+                            goldLight: '#EAD189',
+                            goldDark: '#9A7422'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Cinzel', 'Georgia', 'serif'],
+                        editorial: ['DM Serif Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #0F172A;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes kenBurnsGentle {
+            0% { transform: scale(1.01) translate3d(0, 0, 0); }
+            100% { transform: scale(1.08) translate3d(0, -1.5%, 0); }
+        }
+        .ken-burns-std {
+            animation: kenBurnsGentle 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes fadeRise {
+            0% { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        .std-reveal {
+            opacity: 0;
+            animation: fadeRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .std-d1 { animation-delay: 0.1s; }
+        .std-d2 { animation-delay: 0.24s; }
+        .std-d3 { animation-delay: 0.38s; }
+        .std-d4 { animation-delay: 0.52s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ken-burns-std, .std-reveal {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-bodas-ivory antialiased selection:bg-bodas-gold selection:text-bodas-obsidian min-h-[100dvh] flex items-center justify-center sm:py-6">
+
+    <!-- Fundo Desktop Desfocado -->
+    <div class="fixed inset-0 z-0 hidden sm:block pointer-events-none">
+        <img src="assets/img/cap3-brinde.webp" alt="" class="w-full h-full object-cover opacity-20 blur-2xl scale-110">
+        <div class="absolute inset-0 bg-gradient-to-b from-bodas-obsidian/80 via-bodas-obsidian/90 to-bodas-obsidian"></div>
+    </div>
+
+    <!-- CARTÃO TELA ÚNICA MOBILE-FIRST (ZERO SPOILER DO CONVITE) -->
+    <main class="relative z-10 w-full sm:max-w-[430px] min-h-[100dvh] sm:min-h-[820px] sm:max-h-[880px] sm:rounded-[34px] overflow-hidden bg-bodas-obsidian sm:shadow-[0_32px_80px_rgba(0,0,0,0.85)] sm:border sm:border-bodas-gold/25 flex flex-col justify-between">
+
+        <!-- Fotografia Editorial do Brinde (sem revelar a foto principal nem detalhes do convite) -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="assets/img/cap3-brinde.webp" alt="Brinde de 50 anos com champagne"
+                 class="w-full h-full object-cover object-center ken-burns-std opacity-70">
+            <div class="absolute inset-0 bg-gradient-to-b from-bodas-obsidian/80 via-bodas-obsidian/45 to-bodas-obsidian"></div>
+            <div class="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-bodas-obsidian via-bodas-obsidian/92 to-transparent"></div>
+        </div>
+
+        <!-- Topo: Marco + Áudio Opcional Discreto -->
+        <header class="relative z-20 flex items-center justify-between px-5 pt-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-bodas-gold/35 font-display text-[10px] tracking-[0.24em] text-bodas-goldLight uppercase">
+                <span>1977</span>
+                <span class="w-1 h-1 rounded-full bg-bodas-goldLight"></span>
+                <span>2027</span>
+            </span>
+
+            <button type="button" onclick="toggleMusicaSTD()" id="btn-musica-std"
+                    class="relative w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-bodas-gold/40 text-bodas-goldLight flex items-center justify-center text-xs transition active:scale-95 cursor-pointer"
+                    aria-label="Ouvir trilha instrumental" title="Trilha instrumental opcional">
+                <span id="icone-musica-std"><i class="fa-solid fa-music"></i></span>
+                <span id="onda-musica-std" class="hidden absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-bodas-goldLight opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-bodas-gold"></span>
+                </span>
+            </button>
+            <audio id="audio-std" loop preload="none">
+                <source src="musica-bodas.mp3" type="audio/mpeg">
+            </audio>
+        </header>
+
+        <!-- Conteúdo Principal Centralizado na Base (Leitura em 10 segundos) -->
+        <section class="relative z-20 px-6 pb-10 pt-24 mt-auto text-center space-y-5">
+
+            <!-- Selo Save the Date -->
+            <div class="std-reveal std-d1 space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="w-6 h-px bg-bodas-gold/60"></span>
+                    <span class="font-display text-[11px] uppercase tracking-[0.34em] text-bodas-goldLight font-semibold">
+                        Save the Date
+                    </span>
+                    <span class="w-6 h-px bg-bodas-gold/60"></span>
+                </div>
+
+                <h1 class="font-editorial text-[44px] leading-[1.04] font-normal text-bodas-ivory tracking-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                    Antônio <span class="text-bodas-goldLight italic">&amp;</span> Clarice
+                </h1>
+
+                <p class="font-display text-[11px] uppercase tracking-[0.26em] text-bodas-goldLight/90">
+                    Bodas de Ouro · 50 Anos
+                </p>
+            </div>
+
+            <!-- Saudação Nominativa Curta (?convidado=) -->
+            <p id="std-saudacao" class="std-reveal std-d2 text-sm text-bodas-cream/85 max-w-[305px] mx-auto leading-relaxed">
+                Reserve esta data para celebrar conosco meio século de amor e família.
+            </p>
+
+            <!-- Bloco de Data + Contagem em Dias -->
+            <div class="std-reveal std-d3 bg-white/[0.06] backdrop-blur-md border border-bodas-gold/35 rounded-3xl p-5 shadow-xl space-y-3">
+                <div class="flex items-center justify-center gap-3">
+                    <span class="font-display text-[11px] uppercase tracking-[0.22em] text-bodas-cream/80">Sábado</span>
+                    <span class="h-4 w-px bg-bodas-gold/45"></span>
+                    <span class="font-display text-2xl font-bold text-bodas-goldLight tracking-wider">17 · 04 · 2027</span>
+                    <span class="h-4 w-px bg-bodas-gold/45"></span>
+                    <span class="font-display text-[11px] uppercase tracking-[0.22em] text-bodas-cream/80">SP</span>
+                </div>
+
+                <div class="pt-2.5 border-t border-white/10 flex items-center justify-center gap-2 text-xs text-bodas-cream/85">
+                    <i class="fa-regular fa-hourglass-half text-bodas-goldLight"></i>
+                    <span>Faltam <strong id="std-dias" class="font-display text-base text-bodas-goldLight font-bold">--</strong> dias para o nosso brinde</span>
+                </div>
+            </div>
+
+            <!-- Ação Única Principal: Salvar na Agenda (Google + iPhone .ics) -->
+            <div class="std-reveal std-d4 space-y-3 pt-1">
+                <button type="button" onclick="toggleOpcoesAgenda()" id="btn-std-agenda"
+                        class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-bodas-gold to-bodas-goldLight hover:brightness-105 text-bodas-obsidian font-semibold text-sm tracking-wide shadow-xl shadow-black/40 flex items-center justify-center gap-2.5 transition active:scale-[0.98] cursor-pointer">
+                    <i class="fa-regular fa-calendar-check text-base"></i>
+                    <span>Guardar esta Data na Agenda</span>
+                    <i id="std-agenda-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
+                </button>
+
+                <div id="std-agenda-opcoes" class="hidden grid grid-cols-2 gap-2.5">
+                    <a id="std-google-link" href="#" target="_blank" rel="noopener noreferrer"
+                       onclick="onDataSalva('Abrindo Google Agenda...')"
+                       class="py-3 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-bodas-gold/40 text-bodas-ivory text-xs font-medium inline-flex items-center justify-center gap-1.5 backdrop-blur-md transition active:scale-95">
+                        <i class="fa-brands fa-google text-bodas-goldLight"></i>
+                        <span>Google Agenda</span>
+                    </a>
+                    <button type="button" onclick="baixarICS()"
+                            class="py-3 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-bodas-gold/40 text-bodas-ivory text-xs font-medium inline-flex items-center justify-center gap-1.5 backdrop-blur-md transition active:scale-95 cursor-pointer">
+                        <i class="fa-brands fa-apple text-sm text-bodas-goldLight"></i>
+                        <span>Calendário iPhone</span>
+                    </button>
+                </div>
+
+                <p class="text-[11px] text-bodas-cream/65 tracking-wide pt-2">
+                    Em breve enviaremos o convite oficial com todos os detalhes.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST DE CONFIRMAÇÃO -->
+    <div id="std-toast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-bodas-ivory text-bodas-obsidian border border-bodas-gold text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 whitespace-nowrap">
+        <i class="fa-solid fa-check text-bodas-goldDark mr-1.5"></i> <span id="std-toast-txt">Data salva!</span>
+    </div>
+
+    <script>
+        const DATA_EVENTO_ISO = '2027-04-17T11:30:00-03:00';
+
+        // 1. Saudação Nominativa via Link (?convidado=Ana+e+Familia)
+        (function initConvidado() {
+            const params = new URLSearchParams(window.location.search);
+            const nome = (params.get('convidado') || '').trim();
+            if (!nome) return;
+            const safe = nome.replace(/[<>]/g, '');
+            const el = document.getElementById('std-saudacao');
+            if (el) {
+                el.innerHTML = `<strong class="text-bodas-goldLight font-semibold">${safe}</strong>, reservem esta data para celebrar conosco 50 anos de história.`;
+            }
+        })();
+
+        // 2. Contagem em Dias
+        function atualizarDias() {
+            const diff = Math.max(0, new Date(DATA_EVENTO_ISO).getTime() - Date.now());
+            const dias = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            const el = document.getElementById('std-dias');
+            if (el) el.textContent = String(dias);
+        }
+        atualizarDias();
+        setInterval(atualizarDias, 60000);
+
+        // 3. Google Calendar Link
+        (function initGoogleCal() {
+            const link = document.getElementById('std-google-link');
+            if (!link) return;
+            const title = encodeURIComponent('Save the Date · Bodas de Ouro (50 Anos) — Antônio & Clarice');
+            const details = encodeURIComponent('Reserve esta data para celebrar os 50 anos de casamento de Antônio & Clarice. Em breve enviaremos o convite oficial com local e horários.');
+            const location = encodeURIComponent('São Paulo, SP');
+            link.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270417/20270418&details=${details}&location=${location}`;
+        })();
+
+        function toggleOpcoesAgenda() {
+            const box = document.getElementById('std-agenda-opcoes');
+            const chev = document.getElementById('std-agenda-chevron');
+            if (!box) return;
+            const abrindo = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            if (chev) chev.style.transform = abrindo ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function dispararBrilhoOuro() {
+            if (typeof confetti !== 'function') return;
+            confetti({
+                particleCount: 36,
+                spread: 60,
+                origin: { y: 0.72 },
+                colors: ['#EAD189', '#C9A34E', '#FBF9F5'],
+                scalar: 0.72,
+                gravity: 0.7
+            });
+        }
+
+        let toastTimer = null;
+        function mostrarToast(msg) {
+            const box = document.getElementById('std-toast');
+            const txt = document.getElementById('std-toast-txt');
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        function onDataSalva(msg) {
+            dispararBrilhoOuro();
+            mostrarToast(msg);
+        }
+
+        function baixarICS() {
+            const ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Oppikofer Studio Web//Save the Date Bodas 50//PT-BR',
+                'BEGIN:VEVENT',
+                'UID:std-bodas50-antonio-clarice@oppikoferstudioweb',
+                'DTSTAMP:20261208T160000Z',
+                'DTSTART;VALUE=DATE:20270417',
+                'DTEND;VALUE=DATE:20270418',
+                'SUMMARY:Save the Date · Bodas de Ouro (50 Anos) — Antônio & Clarice',
+                'DESCRIPTION:Reserve esta data para celebrar os 50 anos de casamento de Antônio & Clarice. Em breve enviaremos o convite oficial.',
+                'LOCATION:São Paulo, SP',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'save-the-date-bodas-50-antonio-clarice.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            onDataSalva('Data salva no seu calendário!');
+        }
+
+        // 4. Música Opcional Discreta
+        let tocando = false;
+        function toggleMusicaSTD() {
+            const audio = document.getElementById('audio-std');
+            const icone = document.getElementById('icone-musica-std');
+            const onda = document.getElementById('onda-musica-std');
+            if (!audio) return;
+
+            if (tocando) {
+                audio.pause();
+                tocando = false;
+            } else {
+                audio.volume = 0.35;
+                audio.play().catch(() => {});
+                tocando = true;
+            }
+            if (icone) icone.innerHTML = tocando ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-music"></i>';
+            if (onda) onda.classList.toggle('hidden', !tocando);
+        }
+    </script>
+
+</body>
+</html>

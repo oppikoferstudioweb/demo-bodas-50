@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Antônio &amp; Clarice • Bodas de Ouro (50 Anos)</title>
+    <meta name="description" content="50 anos de amor, família e história. Convite digital interativo das Bodas de Ouro de Antônio & Clarice (1977–2027).">
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Antônio &amp; Clarice • 50 Anos (Bodas de Ouro)">
+    <meta property="og:description" content="Meio século de uma vida juntos. Confirme sua presença, salve na agenda e deixe sua homenagem.">
+    <meta property="og:image" content="https://demo-bodas-50.vercel.app/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Favicon Monograma Ouro -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314100E' stroke='%23C8A252' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='21' fill='%23E7C983' text-anchor='middle' font-weight='bold'%3E50%3C/text%3E%3C/svg%3E">
+
+    <!-- Tipografia Refinada Exclusiva: Cinzel + DM Serif Display + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome & Canvas Confetti -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bodas: {
+                            obsidian: '#0F172A',   /* Azul Meia-Noite Nobre */
+                            espresso: '#18243E',   /* Safira Profundo */
+                            ivory: '#FBF9F5',      /* Marfim Pérola Luminoso */
+                            cream: '#EFECE3',      /* Seda Clara Neutra */
+                            paper: '#FFFFFF',      /* Papel Puro */
+                            gold: '#C9A34E',       /* Ouro Joalheria */
+                            goldLight: '#EAD189',  /* Champagne Dourado */
+                            goldDark: '#9A7422',   /* Ouro Antigo Legível */
+                            ink: '#161D2B',        /* Tinta Grafite-Marinho */
+                            muted: '#5B6474'       /* Ardósia Suave */
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Cinzel', 'Georgia', 'serif'],
+                        editorial: ['DM Serif Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #0F172A;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ken Burns sutil na abertura */
+        @keyframes kenBurnsSlow {
+            0% { transform: scale(1) translate3d(0, 0, 0); }
+            100% { transform: scale(1.07) translate3d(0, -1%, 0); }
+        }
+        .ken-burns {
+            animation: kenBurnsSlow 18s ease-out infinite alternate;
+        }
+
+        /* Brilho metálico contínuo no selo de 50 Anos */
+        @keyframes sealShimmer {
+            0% { transform: translateX(-140%) rotate(25deg); }
+            50%, 100% { transform: translateX(180%) rotate(25deg); }
+        }
+        .seal-metallic {
+            background: radial-gradient(circle at 30% 25%, #F4DF9E 0%, #CFA54F 48%, #8F6924 100%);
+            box-shadow:
+                0 16px 38px -8px rgba(0, 0, 0, 0.72),
+                0 0 0 1px rgba(255, 241, 200, 0.48) inset,
+                0 -4px 10px rgba(62, 42, 10, 0.55) inset;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+        }
+        .seal-metallic::after {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+            animation: sealShimmer 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .seal-metallic.is-opening {
+            transform: scale(1.22) rotate(36deg);
+            opacity: 0;
+        }
+
+        /* Dissolve editorial do Hero ao abrir */
+        @keyframes heroRevealBlur {
+            0% { opacity: 0; filter: blur(6px); transform: translateY(14px); }
+            100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+        }
+        .hero-stagger {
+            opacity: 0;
+        }
+        body.invite-opened .hero-stagger {
+            animation: heroRevealBlur 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        body.invite-opened .hero-stagger-2 { animation-delay: 0.14s; }
+        body.invite-opened .hero-stagger-3 { animation-delay: 0.28s; }
+        body.invite-opened .hero-stagger-4 { animation-delay: 0.42s; }
+
+        /* Scroll Reveal elegante (subida de imagens e blocos) */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(22px) scale(0.985);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Fio dourado da linha do tempo */
+        #timeline-gold-fill {
+            transition: height 0.25s ease-out;
+        }
+
+        /* Slide horizontal suave das memórias */
+        .memories-track {
+            display: flex;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            touch-action: pan-y;
+        }
+
+        /* Animação suave de entrada de homenagem */
+        @keyframes cardDropGold {
+            0% { opacity: 0; transform: translateY(-14px) scale(0.98); box-shadow: 0 0 0 2px rgba(200, 162, 82, 0.55); }
+            100% { opacity: 1; transform: translateY(0) scale(1); box-shadow: 0 6px 20px -10px rgba(33, 26, 21, 0.14); }
+        }
+        .card-new-tribute {
+            animation: cardDropGold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Pulso de coração ao curtir recado */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.38); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop {
+            animation: heartPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Ocultar scrollbar no desktop container se houver */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ken-burns, .seal-metallic::after, .hero-stagger {
+                animation: none !important;
+                opacity: 1 !important;
+                filter: none !important;
+                transform: none !important;
+            }
+            .reveal-up {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-bodas-ink antialiased selection:bg-bodas-gold selection:text-white overflow-hidden h-screen">
+
+    <!-- FUNDO DESKTOP AMBIENTADO (Moldura Editorial fora do celular) -->
+    <div class="fixed inset-0 z-0 hidden sm:block pointer-events-none">
+        <img src="assets/img/hero-bodas.webp" alt="" class="w-full h-full object-cover opacity-20 blur-2xl scale-110">
+        <div class="absolute inset-0 bg-gradient-to-b from-bodas-obsidian/80 via-bodas-obsidian/88 to-bodas-obsidian"></div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- 0. ABERTURA TELA CHEIA: SELO CARIMBADO 50 ANOS (BODAS DE OURO)          -->
+    <!-- ======================================================================= -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-bodas-obsidian transition-all duration-700 select-none">
+        <div class="relative w-full sm:max-w-[440px] h-[100dvh] sm:h-[92dvh] sm:max-h-[840px] sm:rounded-[34px] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.85)] sm:border sm:border-bodas-gold/25 flex flex-col justify-between">
+
+            <!-- Fotografia de fundo em Ken Burns lento + Esmaecimento Noturno -->
+            <img src="assets/img/hero-bodas.webp" alt="Antônio e Clarice" class="absolute inset-0 w-full h-full object-cover object-top ken-burns opacity-75">
+            <div class="absolute inset-0 bg-gradient-to-b from-bodas-obsidian/75 via-bodas-obsidian/45 to-bodas-obsidian/95"></div>
+
+            <!-- Topo: Ano do Marco + Pular -->
+            <div data-opp-shift class="relative z-20 flex items-center justify-between px-5 pt-7">
+                <span class="font-display text-[11px] tracking-[0.28em] text-bodas-goldLight uppercase">
+                    1977 — 2027
+                </span>
+                <button type="button" onclick="entrarDireto()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] uppercase tracking-[0.18em] text-bodas-ivory/90 backdrop-blur-md transition active:scale-95 cursor-pointer">
+                    Pular abertura →
+                </button>
+            </div>
+
+            <!-- Centro: Selo Carimbado Dourado 50 Anos -->
+            <div class="relative z-20 flex flex-col items-center text-center px-6 my-auto">
+                <span class="font-display text-[11px] uppercase tracking-[0.34em] text-bodas-goldLight/95 mb-4">
+                    Convite Especial · Bodas de Ouro
+                </span>
+
+                <button type="button" id="btn-selo-50" onclick="abrirConviteBodas()" aria-label="Tocar no selo de 50 anos para abrir o convite"
+                        class="relative group cursor-pointer focus:outline-none">
+                    <!-- Halo dourado animado -->
+                    <span class="absolute -inset-3 rounded-full border border-bodas-gold/40 animate-ping opacity-55 pointer-events-none"></span>
+                    <span class="absolute -inset-1.5 rounded-full border border-bodas-gold/55 pointer-events-none"></span>
+
+                    <!-- Selo Metálico Estampado -->
+                    <div id="selo-medalha" class="seal-metallic relative w-32 h-32 rounded-full flex flex-col items-center justify-center overflow-hidden p-2 group-hover:scale-105 group-active:scale-95">
+                        <div class="w-full h-full rounded-full border border-dashed border-bodas-obsidian/45 flex flex-col items-center justify-center text-bodas-obsidian">
+                            <span class="font-display text-[8px] font-bold uppercase tracking-[0.24em] opacity-85">Bodas de Ouro</span>
+                            <span class="font-display text-4xl font-bold leading-none tracking-tight my-0.5">50</span>
+                            <span class="font-display text-[9px] font-bold uppercase tracking-[0.26em] opacity-90">Anos</span>
+                        </div>
+                    </div>
+                </button>
+
+                <h1 class="font-editorial text-[42px] leading-[1.08] font-normal text-bodas-ivory tracking-normal mt-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+                    Antônio <span class="text-bodas-goldLight italic">&amp;</span> Clarice
+                </h1>
+                <p id="intro-saudacao-nominativa" class="text-sm text-bodas-cream/85 mt-2 max-w-[290px] leading-relaxed">
+                    Celebrando meio século de amor, raízes e família reunida.
+                </p>
+            </div>
+
+            <!-- Base: Botão Claro e Acessível para Qualquer Idade -->
+            <div class="relative z-20 px-6 pb-8 pt-4 text-center space-y-3">
+                <button type="button" onclick="abrirConviteBodas()"
+                        class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-bodas-gold to-bodas-goldLight hover:brightness-105 text-bodas-obsidian font-semibold text-sm tracking-wide shadow-xl shadow-black/40 flex items-center justify-center gap-2.5 transition active:scale-[0.98] cursor-pointer">
+                    <i class="fa-regular fa-envelope-open text-base"></i>
+                    <span>Abrir Convite</span>
+                </button>
+                <p class="text-[11px] text-bodas-cream/65 tracking-wide">
+                    <i class="fa-solid fa-music text-[10px] text-bodas-goldLight mr-1"></i>
+                    Ativa trilha instrumental suave ao entrar
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- CASCO MOBILE-FIRST DA PÁGINA PRINCIPAL                                  -->
+    <!-- ======================================================================= -->
+    <div id="app-shell" class="relative z-10 w-full sm:max-w-[440px] mx-auto min-h-screen bg-bodas-ivory sm:shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:border-x sm:border-bodas-gold/20 pb-28 overflow-x-hidden">
+
+        <!-- BOTÃO FLUTUANTE DE MÚSICA (Fixo com recuo confortável) -->
+        <div data-opp-shift class="fixed top-4 right-4 sm:right-[calc(50%-204px)] z-40">
+            <button type="button" onclick="toggleMusica()" id="btnMusica"
+                    class="relative w-11 h-11 rounded-full bg-bodas-paper/95 backdrop-blur-md border border-bodas-gold/55 shadow-lg text-bodas-goldDark flex items-center justify-center text-sm transition hover:scale-105 active:scale-95 cursor-pointer"
+                    aria-label="Alternar música de fundo" title="Trilha instrumental">
+                <span id="iconeMusica"><i class="fa-solid fa-music"></i></span>
+                <span id="indicadorOnda" class="hidden absolute -top-0.5 -right-0.5 flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-bodas-gold opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-bodas-goldDark"></span>
+                </span>
+            </button>
+            <!-- Trilha instrumental: "Heartwarming" — Kevin MacLeod (incompetech.com), CC BY 4.0 -->
+            <audio id="audioCasal" loop preload="auto">
+                <source src="musica-bodas.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- BLOCO 1: HERO TELA CHEIA COM FOTO ESMAECIDA & CONTAGEM REGRESSIVA   -->
+        <!-- =================================================================== -->
+        <section class="relative">
+            <!-- Imagem do casal em destaque no topo esmaecendo perfeitamente para o Marfim -->
+            <div class="relative h-[68svh] min-h-[440px] max-h-[600px] w-full overflow-hidden">
+                <img src="assets/img/hero-bodas.webp" alt="Antônio e Clarice celebrando 50 anos"
+                     class="w-full h-full object-cover object-top">
+                <!-- Degradê inferior forte esmaecendo a imagem para leitura nítida -->
+                <div class="absolute inset-0 bg-gradient-to-b from-bodas-obsidian/45 via-transparent to-bodas-ivory"></div>
+                <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-bodas-ivory via-bodas-ivory/90 to-transparent"></div>
+
+                <!-- Selo discreto superior no Hero -->
+                <div class="absolute top-5 left-5 right-16 hero-stagger">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bodas-obsidian/65 backdrop-blur-md border border-bodas-gold/40 text-bodas-goldLight font-display text-[10px] tracking-[0.22em] uppercase">
+                        <span>1977 · 2027</span>
+                        <span class="w-1 h-1 rounded-full bg-bodas-goldLight"></span>
+                        <span>50 Anos</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Conteúdo Editorial sobre o Esmaecimento -->
+            <div class="relative -mt-20 px-6 pb-8 text-center">
+                <div class="hero-stagger hero-stagger-2">
+                    <span class="font-display text-[11px] uppercase tracking-[0.28em] text-bodas-goldDark font-semibold block mb-1.5">
+                        Bodas de Ouro
+                    </span>
+                    <h2 class="font-editorial text-[44px] leading-[1.05] font-normal text-bodas-ink tracking-normal">
+                        Antônio <span class="text-bodas-goldDark italic">&amp;</span> Clarice
+                    </h2>
+                </div>
+
+                <!-- Saudação Nominativa via Link (?convidado=) -->
+                <div id="hero-convidado-box" class="hero-stagger hero-stagger-3 mt-4 px-4 py-3 rounded-2xl bg-bodas-paper/95 border border-bodas-gold/30 shadow-sm">
+                    <p id="hero-convidado-texto" class="font-sans text-sm text-bodas-ink leading-relaxed">
+                        Querida família e amigos, com imensa alegria convidamos vocês para celebrar nossos 50 anos de casamento.
+                    </p>
+                </div>
+
+                <!-- Data + Contagem Regressiva -->
+                <div class="hero-stagger hero-stagger-4 mt-5 space-y-4">
+                    <div class="flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-bodas-muted">
+                        <span>Sábado</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-bodas-gold"></span>
+                        <span class="text-bodas-ink">17 Abr 2027</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-bodas-gold"></span>
+                        <span>11h30</span>
+                    </div>
+
+                    <!-- Relógio em 4 Caixas Marfim/Ouro -->
+                    <div class="grid grid-cols-4 gap-2.5 max-w-[340px] mx-auto" aria-label="Contagem regressiva">
+                        <div class="bg-bodas-paper border border-bodas-gold/30 rounded-2xl py-3 shadow-sm">
+                            <span id="cd-dias" class="font-display text-2xl font-bold text-bodas-ink block leading-none">--</span>
+                            <span class="text-[10px] uppercase tracking-widest text-bodas-muted mt-1 block">Dias</span>
+                        </div>
+                        <div class="bg-bodas-paper border border-bodas-gold/30 rounded-2xl py-3 shadow-sm">
+                            <span id="cd-horas" class="font-display text-2xl font-bold text-bodas-ink block leading-none">--</span>
+                            <span class="text-[10px] uppercase tracking-widest text-bodas-muted mt-1 block">Horas</span>
+                        </div>
+                        <div class="bg-bodas-paper border border-bodas-gold/30 rounded-2xl py-3 shadow-sm">
+                            <span id="cd-min" class="font-display text-2xl font-bold text-bodas-ink block leading-none">--</span>
+                            <span class="text-[10px] uppercase tracking-widest text-bodas-muted mt-1 block">Min</span>
+                        </div>
+                        <div class="bg-bodas-paper border border-bodas-gold/30 rounded-2xl py-3 shadow-sm">
+                            <span id="cd-seg" class="font-display text-2xl font-bold text-bodas-goldDark block leading-none">--</span>
+                            <span class="text-[10px] uppercase tracking-widest text-bodas-muted mt-1 block">Seg</span>
+                        </div>
+                    </div>
+
+                    <!-- Salvar na Agenda com Seletor Google / iPhone (.ics) -->
+                    <div class="pt-1">
+                        <button type="button" onclick="toggleMenuAgenda()" id="btn-agenda-toggle"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-bodas-obsidian hover:bg-bodas-espresso text-bodas-goldLight text-xs font-semibold tracking-wide shadow-md transition active:scale-95 cursor-pointer">
+                            <i class="fa-regular fa-calendar-plus text-sm"></i>
+                            <span>Salvar data na Agenda</span>
+                            <i id="agenda-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
+                        </button>
+
+                        <div id="menu-agenda" class="hidden mt-3 flex items-center justify-center gap-2.5 flex-wrap">
+                            <a id="link-google-agenda" href="#" target="_blank" rel="noopener noreferrer"
+                               onclick="notificarToast('Abrindo Google Agenda...')"
+                               class="px-4 py-2.5 rounded-full bg-bodas-paper border border-bodas-gold/45 text-bodas-ink text-xs font-medium inline-flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+                                <i class="fa-brands fa-google text-bodas-goldDark"></i>
+                                <span>Google Agenda</span>
+                            </a>
+                            <button type="button" onclick="baixarArquivoICS()"
+                                    class="px-4 py-2.5 rounded-full bg-bodas-paper border border-bodas-gold/45 text-bodas-ink text-xs font-medium inline-flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer">
+                                <i class="fa-brands fa-apple text-bodas-ink text-sm"></i>
+                                <span>Calendário iPhone</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIVISOR ORNAMENTAL -->
+        <div class="flex items-center justify-center gap-3 px-8 py-2 opacity-65">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-bodas-gold/60"></span>
+            <span class="font-display text-xs text-bodas-goldDark">✦</span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-bodas-gold/60"></span>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- BLOCO 2: NOSSA JORNADA EM 3 CAPÍTULOS (Slide Tátil + Fio Dourado)   -->
+        <!-- =================================================================== -->
+        <section id="sec-jornada" class="px-5 py-8 reveal-up">
+            <div class="text-center mb-6">
+                <span class="font-display text-[10px] uppercase tracking-[0.28em] text-bodas-goldDark font-semibold block mb-1.5">
+                    Meio Século em Memórias
+                </span>
+                <h3 class="font-editorial text-3xl font-normal text-bodas-ink">
+                    Nossa Jornada em 3 Capítulos
+                </h3>
+                <p class="text-sm text-bodas-muted mt-1.5 leading-relaxed">
+                    Toque nos marcos ou deslize as fotografias abaixo.
+                </p>
+            </div>
+
+            <!-- Seletor de Capítulos (1977 · 1995 · 2027) -->
+            <div class="grid grid-cols-3 gap-2 mb-4 bg-bodas-cream/70 p-1.5 rounded-2xl border border-bodas-gold/25">
+                <button type="button" onclick="irSlideMemoria(0)" data-mem-tab="0"
+                        class="mem-tab py-2.5 px-2 rounded-xl font-display text-xs font-semibold tracking-wider transition cursor-pointer bg-bodas-obsidian text-bodas-goldLight shadow-sm">
+                    1977 · Início
+                </button>
+                <button type="button" onclick="irSlideMemoria(1)" data-mem-tab="1"
+                        class="mem-tab py-2.5 px-2 rounded-xl font-display text-xs font-semibold tracking-wider transition cursor-pointer text-bodas-muted hover:text-bodas-ink">
+                    Família
+                </button>
+                <button type="button" onclick="irSlideMemoria(2)" data-mem-tab="2"
+                        class="mem-tab py-2.5 px-2 rounded-xl font-display text-xs font-semibold tracking-wider transition cursor-pointer text-bodas-muted hover:text-bodas-ink">
+                    2027 · Ouro
+                </button>
+            </div>
+
+            <!-- Carrossel Tátil (Swipe & Setas) -->
+            <div class="relative rounded-3xl overflow-hidden bg-bodas-paper border border-bodas-gold/30 shadow-md">
+                <div id="memories-viewport" class="overflow-hidden">
+                    <div id="memories-track" class="memories-track">
+                        <!-- Slide 1 -->
+                        <article class="w-full shrink-0">
+                            <div class="aspect-[4/3] overflow-hidden relative">
+                                <img src="assets/img/cap1-1976.webp" alt="Alianças de ouro e carta de 1977" loading="lazy" class="w-full h-full object-cover">
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-bodas-obsidian/75 backdrop-blur-sm text-bodas-goldLight font-display text-[10px] tracking-[0.2em] uppercase">
+                                    Cap. I · 1977
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-editorial text-xl font-normal text-bodas-ink">O Sim que Mudou Tudo</h4>
+                                <p class="text-sm text-bodas-muted mt-1.5 leading-relaxed">
+                                    Naquela tarde de abril em 1977, trocamos alianças simples e a certeza de caminhar lado a lado. Cinquenta anos depois, o mesmo brilho segue aqui.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Slide 2 -->
+                        <article class="w-full shrink-0">
+                            <div class="aspect-[4/3] overflow-hidden relative">
+                                <img src="assets/img/cap2-familia.webp" alt="Mesa de jantar em família" loading="lazy" class="w-full h-full object-cover">
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-bodas-obsidian/75 backdrop-blur-sm text-bodas-goldLight font-display text-[10px] tracking-[0.2em] uppercase">
+                                    Cap. II · Raízes
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-editorial text-xl font-normal text-bodas-ink">A Casa Sempre Cheia</h4>
+                                <p class="text-sm text-bodas-muted mt-1.5 leading-relaxed">
+                                    Vieram os filhos, as conquistas de cada dia, os almoços longos de domingo e depois o presente mais doce: a risada dos netos pela sala.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Slide 3 -->
+                        <article class="w-full shrink-0">
+                            <div class="aspect-[4/3] overflow-hidden relative">
+                                <img src="assets/img/cap3-brinde.webp" alt="Brinde de 50 anos com champagne" loading="lazy" class="w-full h-full object-cover">
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-bodas-obsidian/75 backdrop-blur-sm text-bodas-goldLight font-display text-[10px] tracking-[0.2em] uppercase">
+                                    Cap. III · 2027
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-editorial text-xl font-normal text-bodas-ink">O Brinde dos 50 Anos</h4>
+                                <p class="text-sm text-bodas-muted mt-1.5 leading-relaxed">
+                                    Chegamos às Bodas de Ouro com gratidão imensa por cada amigo e familiar que fez parte desse caminho. Agora é hora de brindar juntos.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Controles inferiores do Slide -->
+                <div class="flex items-center justify-between px-5 pb-4 pt-1 border-t border-bodas-cream">
+                    <button type="button" onclick="moverSlideMemoria(-1)" class="w-9 h-9 rounded-full bg-bodas-ivory border border-bodas-gold/35 text-bodas-ink flex items-center justify-center active:scale-90 transition cursor-pointer" aria-label="Capítulo anterior">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <div class="flex items-center gap-2" id="memories-dots">
+                        <span class="w-5 h-1.5 rounded-full bg-bodas-goldDark transition-all"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-bodas-gold/40 transition-all"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-bodas-gold/40 transition-all"></span>
+                    </div>
+                    <button type="button" onclick="moverSlideMemoria(1)" class="w-9 h-9 rounded-full bg-bodas-ivory border border-bodas-gold/35 text-bodas-ink flex items-center justify-center active:scale-90 transition cursor-pointer" aria-label="Próximo capítulo">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Linha Dourada Vertical de Marcos (Animação ligada à rolagem) -->
+            <div id="timeline-wrapper" class="relative mt-6 pl-7 space-y-4">
+                <div class="absolute left-2.5 top-2 bottom-2 w-0.5 bg-bodas-gold/25 rounded-full overflow-hidden">
+                    <div id="timeline-gold-fill" class="w-full h-0 bg-gradient-to-b from-bodas-goldDark via-bodas-gold to-bodas-goldLight"></div>
+                </div>
+
+                <div class="relative bg-bodas-paper/90 border border-bodas-gold/25 rounded-2xl p-4 shadow-sm">
+                    <span class="absolute -left-[23px] top-4 w-3.5 h-3.5 rounded-full bg-bodas-goldDark border-2 border-bodas-ivory"></span>
+                    <span class="font-display text-[10px] tracking-[0.2em] uppercase text-bodas-goldDark font-bold">1977</span>
+                    <p class="text-sm text-bodas-ink font-medium mt-0.5">Casamento na Igreja Nossa Senhora do Brasil</p>
+                </div>
+                <div class="relative bg-bodas-paper/90 border border-bodas-gold/25 rounded-2xl p-4 shadow-sm">
+                    <span class="absolute -left-[23px] top-4 w-3.5 h-3.5 rounded-full bg-bodas-gold border-2 border-bodas-ivory"></span>
+                    <span class="font-display text-[10px] tracking-[0.2em] uppercase text-bodas-goldDark font-bold">3 Filhos &amp; 5 Netos</span>
+                    <p class="text-sm text-bodas-ink font-medium mt-0.5">Uma família inteira reunida em torno da mesma mesa</p>
+                </div>
+                <div class="relative bg-bodas-paper/90 border border-bodas-gold/25 rounded-2xl p-4 shadow-sm">
+                    <span class="absolute -left-[23px] top-4 w-3.5 h-3.5 rounded-full bg-bodas-goldLight border-2 border-bodas-obsidian"></span>
+                    <span class="font-display text-[10px] tracking-[0.2em] uppercase text-bodas-goldDark font-bold">17 Abril 2027</span>
+                    <p class="text-sm text-bodas-ink font-medium mt-0.5">Renovação de Votos &amp; Almoço das Bodas de Ouro</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BLOCO 3: CERIMÔNIA, LOCAL, FACILIDADES & HOMENAGEM/PRESENTE         -->
+        <!-- =================================================================== -->
+        <section id="sec-local" class="px-5 py-6 reveal-up space-y-5">
+            <div class="bg-bodas-paper rounded-3xl border border-bodas-gold/30 p-6 shadow-md space-y-5">
+                <div class="text-center">
+                    <span class="font-display text-[10px] uppercase tracking-[0.28em] text-bodas-goldDark font-semibold block mb-1">
+                        Celebração &amp; Local
+                    </span>
+                    <h3 class="font-editorial text-3xl font-normal text-bodas-ink">
+                        Onde Vamos Brindar
+                    </h3>
+                </div>
+
+                <!-- Horários em 2 cartões legíveis -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-bodas-ivory rounded-2xl p-3.5 border border-bodas-gold/20 text-center">
+                        <i class="fa-solid fa-church text-bodas-goldDark text-base mb-1.5"></i>
+                        <span class="font-display text-xs font-bold text-bodas-ink block">11h30</span>
+                        <span class="text-xs text-bodas-muted block mt-0.5">Bênção &amp; Votos</span>
+                    </div>
+                    <div class="bg-bodas-ivory rounded-2xl p-3.5 border border-bodas-gold/20 text-center">
+                        <i class="fa-solid fa-champagne-glasses text-bodas-goldDark text-base mb-1.5"></i>
+                        <span class="font-display text-xs font-bold text-bodas-ink block">12h30</span>
+                        <span class="text-xs text-bodas-muted block mt-0.5">Almoço Festivo</span>
+                    </div>
+                </div>
+
+                <!-- Endereço & Botões Grandes (Acessível para Todas as Idades) -->
+                <div class="text-center space-y-1">
+                    <p class="font-editorial text-xl font-normal text-bodas-ink">Villa Jardim Colonial</p>
+                    <p class="text-sm text-bodas-muted leading-snug">
+                        Alameda das Oliveiras, 480 · Alto de Pinheiros, São Paulo
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a href="https://maps.google.com/?q=Alto+de+Pinheiros+Sao+Paulo" target="_blank" rel="noopener noreferrer"
+                       class="py-3.5 px-3 rounded-2xl bg-bodas-obsidian hover:bg-bodas-espresso text-bodas-goldLight text-xs font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Google Maps</span>
+                    </a>
+                    <a href="https://waze.com/ul?q=Alto+de+Pinheiros+Sao+Paulo" target="_blank" rel="noopener noreferrer"
+                       class="py-3.5 px-3 rounded-2xl bg-bodas-cream hover:bg-bodas-gold/25 border border-bodas-gold/40 text-bodas-ink text-xs font-semibold flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-brands fa-waze text-sm text-bodas-goldDark"></i>
+                        <span>Abrir no Waze</span>
+                    </a>
+                </div>
+
+                <button type="button" onclick="copiarTextoFeedback('Alameda das Oliveiras, 480 - Alto de Pinheiros, São Paulo', 'Endereço copiado com sucesso!')"
+                        class="w-full py-2.5 rounded-xl bg-bodas-ivory hover:bg-bodas-cream border border-bodas-gold/25 text-xs font-medium text-bodas-muted hover:text-bodas-ink flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copiar endereço completo</span>
+                </button>
+
+                <!-- Informações Práticas (Acessibilidade + Estacionamento + Traje) -->
+                <div class="pt-3 border-t border-bodas-cream grid grid-cols-1 gap-2 text-xs text-bodas-muted">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-wheelchair text-bodas-goldDark w-4 text-center"></i>
+                        <span><strong class="text-bodas-ink">Acessibilidade total:</strong> salão térreo plano sem degraus</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-car text-bodas-goldDark w-4 text-center"></i>
+                        <span><strong class="text-bodas-ink">Comodidade:</strong> serviço de manobrista cortesia na porta</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-shirt text-bodas-goldDark w-4 text-center"></i>
+                        <span><strong class="text-bodas-ink">Traje sugerido:</strong> passeio completo em tons claros ou neutros</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartão Afetivo de Presente / Homenagem (Elegante + Interativo) -->
+            <div class="bg-gradient-to-br from-bodas-obsidian to-bodas-espresso text-bodas-ivory rounded-3xl p-6 shadow-lg border border-bodas-gold/30 text-center space-y-4">
+                <div class="w-11 h-11 rounded-full bg-bodas-gold/20 border border-bodas-gold/45 flex items-center justify-center mx-auto text-bodas-goldLight">
+                    <i class="fa-solid fa-heart text-base"></i>
+                </div>
+                <div>
+                    <h4 class="font-editorial text-2xl font-normal text-bodas-ivory">
+                        Nosso Maior Presente
+                    </h4>
+                    <p class="text-sm text-bodas-cream/85 mt-1.5 leading-relaxed">
+                        Após meio século de caminhada, nada vale mais do que reunir quem amamos à mesma mesa. Sua presença e seu abraço bastam.
+                    </p>
+                </div>
+
+                <button type="button" onclick="enviarAbracoDigital()"
+                        class="w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-bodas-gold to-bodas-goldLight text-bodas-obsidian font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md active:scale-95 transition cursor-pointer">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Enviar um Abraço ao Casal</span>
+                </button>
+
+                <!-- Acordeão Discreto Opcional para Mimos / Álbum dos 50 Anos -->
+                <div class="pt-2 border-t border-white/10">
+                    <button type="button" onclick="toggleMimoOpcional()" id="btn-mimo-toggle"
+                            class="text-xs text-bodas-goldLight/90 hover:text-white underline underline-offset-4 inline-flex items-center gap-1.5 cursor-pointer py-1">
+                        <span>Quer presentear com uma lembrança para a viagem dos 50 anos?</span>
+                        <i id="mimo-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
+                    </button>
+
+                    <div id="mimo-opcional-box" class="hidden mt-4 text-left bg-white/[0.06] border border-bodas-gold/30 rounded-2xl p-4 space-y-3">
+                        <p class="text-xs text-bodas-cream/85 leading-relaxed">
+                            Para familiares que perguntaram como participar do álbum comemorativo ou da viagem serrana do casal, deixamos aqui uma chave simbólica opcional:
+                        </p>
+                        <div class="flex items-center justify-between gap-2 bg-bodas-obsidian/70 px-3.5 py-2.5 rounded-xl border border-bodas-gold/25">
+                            <span class="text-xs font-mono text-bodas-goldLight truncate">bodas50@antonioeclarice.com.br</span>
+                            <button type="button" onclick="copiarPixHomenagem()"
+                                    class="px-3 py-1.5 rounded-lg bg-bodas-gold text-bodas-obsidian text-[11px] font-bold shrink-0 active:scale-95 transition cursor-pointer">
+                                Copiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BLOCO 4: CONFIRMAÇÃO DE PRESENÇA TÁTIL (Poucos Toques)               -->
+        <!-- =================================================================== -->
+        <section id="sec-confirmacao" class="px-5 py-6 reveal-up">
+            <div class="bg-bodas-paper rounded-3xl border border-bodas-gold/30 p-6 shadow-md">
+                <div class="text-center mb-5">
+                    <span class="font-display text-[10px] uppercase tracking-[0.28em] text-bodas-goldDark font-semibold block mb-1">
+                        Lista da Família
+                    </span>
+                    <h3 class="font-editorial text-3xl font-normal text-bodas-ink">
+                        Confirme sua Presença
+                    </h3>
+                    <p class="text-sm text-bodas-muted mt-1">
+                        Por favor, confirme até <strong>25 de Março de 2027</strong>.
+                    </p>
+                </div>
+
+                <!-- Formulário Interativo -->
+                <form id="form-rsvp-bodas" onsubmit="confirmarPresencaBodas(event)" class="space-y-4">
+                    <!-- Segmented Toggle: Vou vs Não vou -->
+                    <div class="grid grid-cols-2 gap-2 bg-bodas-cream/75 p-1.5 rounded-2xl border border-bodas-gold/20">
+                        <button type="button" onclick="selecionarPresenca(true)" id="btn-presenca-sim"
+                                class="py-2.5 px-3 rounded-xl bg-bodas-obsidian text-bodas-goldLight text-xs font-semibold shadow-sm transition cursor-pointer">
+                            ✓ Estarei presente
+                        </button>
+                        <button type="button" onclick="selecionarPresenca(false)" id="btn-presenca-nao"
+                                class="py-2.5 px-3 rounded-xl text-bodas-muted hover:text-bodas-ink text-xs font-semibold transition cursor-pointer">
+                            Não poderei ir
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-nome" class="block text-xs font-semibold text-bodas-ink mb-1.5">
+                            Seu nome completo (ou da família)
+                        </label>
+                        <input id="rsvp-nome" type="text" required placeholder="Ex: Ana Paula e Família"
+                               class="w-full px-4 py-3.5 rounded-2xl bg-bodas-ivory border border-bodas-gold/35 text-sm text-bodas-ink placeholder-bodas-muted/70 focus:outline-none focus:border-bodas-goldDark transition">
+                    </div>
+
+                    <!-- Stepper Tátil para Adultos e Crianças -->
+                    <div id="rsvp-quantidades-wrap" class="grid grid-cols-2 gap-3">
+                        <div class="bg-bodas-ivory rounded-2xl p-3 border border-bodas-gold/25 flex flex-col items-center">
+                            <span class="text-[11px] font-semibold text-bodas-muted uppercase tracking-wider mb-2">Adultos</span>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="alterarQtd('adultos', -1)" class="w-8 h-8 rounded-full bg-bodas-paper border border-bodas-gold/40 text-bodas-ink font-bold active:scale-90 transition cursor-pointer">-</button>
+                                <span id="qtd-adultos" class="font-display text-lg font-bold text-bodas-ink w-5 text-center">2</span>
+                                <button type="button" onclick="alterarQtd('adultos', 1)" class="w-8 h-8 rounded-full bg-bodas-paper border border-bodas-gold/40 text-bodas-ink font-bold active:scale-90 transition cursor-pointer">+</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-bodas-ivory rounded-2xl p-3 border border-bodas-gold/25 flex flex-col items-center">
+                            <span class="text-[11px] font-semibold text-bodas-muted uppercase tracking-wider mb-2">Crianças</span>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="alterarQtd('criancas', -1)" class="w-8 h-8 rounded-full bg-bodas-paper border border-bodas-gold/40 text-bodas-ink font-bold active:scale-90 transition cursor-pointer">-</button>
+                                <span id="qtd-criancas" class="font-display text-lg font-bold text-bodas-ink w-5 text-center">0</span>
+                                <button type="button" onclick="alterarQtd('criancas', 1)" class="w-8 h-8 rounded-full bg-bodas-paper border border-bodas-gold/40 text-bodas-ink font-bold active:scale-90 transition cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chips de Acessibilidade / Restrição Alimentar (Diferencial Bodas) -->
+                    <div id="rsvp-cuidados-wrap">
+                        <span class="block text-xs font-semibold text-bodas-ink mb-2">
+                            Algum cuidado especial no almoço? (opcional)
+                        </span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="toggleCuidado(this, 'Cadeira p/ idoso ou acessibilidade')"
+                                    class="cuidado-chip px-3 py-1.5 rounded-full bg-bodas-ivory border border-bodas-gold/30 text-xs text-bodas-muted hover:text-bodas-ink transition cursor-pointer">
+                                Acessibilidade / Cadeirante
+                            </button>
+                            <button type="button" onclick="toggleCuidado(this, 'Restrição alimentar / Sem açúcar')"
+                                    class="cuidado-chip px-3 py-1.5 rounded-full bg-bodas-ivory border border-bodas-gold/30 text-xs text-bodas-muted hover:text-bodas-ink transition cursor-pointer">
+                                Restrição alimentar
+                            </button>
+                            <button type="button" onclick="toggleCuidado(this, 'Cadeirão infantil')"
+                                    class="cuidado-chip px-3 py-1.5 rounded-full bg-bodas-ivory border border-bodas-gold/30 text-xs text-bodas-muted hover:text-bodas-ink transition cursor-pointer">
+                                Cadeirão p/ bebê
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-confirmar-rsvp"
+                            class="w-full py-4 px-6 rounded-full bg-bodas-obsidian hover:bg-bodas-espresso text-bodas-goldLight font-semibold text-sm tracking-wide shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Confirmar Presença</span>
+                    </button>
+                </form>
+
+                <!-- Estado Confirmado (Revelado após envio) -->
+                <div id="rsvp-sucesso" class="hidden text-center py-4 space-y-4">
+                    <div id="rsvp-sucesso-icone" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto shadow-inner">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-[10px] uppercase tracking-[0.26em] text-bodas-goldDark font-bold block">Resposta Registrada</span>
+                        <h4 id="rsvp-sucesso-titulo" class="font-editorial text-2xl font-normal text-bodas-ink mt-1">Presença Confirmada!</h4>
+                        <p id="rsvp-sucesso-msg" class="text-sm text-bodas-muted mt-1.5 leading-relaxed"></p>
+                    </div>
+                    <a id="rsvp-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3.5 px-5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md active:scale-95 transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Enviar Confirmação no WhatsApp</span>
+                    </a>
+                    <button type="button" onclick="editarConfirmacao()" class="text-xs text-bodas-muted underline underline-offset-4 cursor-pointer">
+                        Alterar minha resposta
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- BLOCO 5: MURAL DE HOMENAGENS (Prévia da Cápsula Pós-Evento)         -->
+        <!-- =================================================================== -->
+        <section id="sec-mural" class="px-5 py-6 reveal-up">
+            <div class="text-center mb-5">
+                <span class="font-display text-[10px] uppercase tracking-[0.28em] text-bodas-goldDark font-semibold block mb-1">
+                    Livro de Ouro
+                </span>
+                <h3 class="font-editorial text-3xl font-normal text-bodas-ink">
+                    Mural de Homenagens
+                </h3>
+                <p class="text-sm text-bodas-muted mt-1">
+                    Deixe uma lembrança especial para Antônio &amp; Clarice guardarem para sempre.
+                </p>
+            </div>
+
+            <!-- Formulário Rápido do Mural -->
+            <form onsubmit="publicarHomenagem(event)" class="bg-bodas-paper rounded-3xl border border-bodas-gold/30 p-5 shadow-sm space-y-3 mb-5">
+                <input id="mural-autor" type="text" required placeholder="Seu nome e parentesco (Ex: Neto Pedro)"
+                       class="w-full px-4 py-3 rounded-2xl bg-bodas-ivory border border-bodas-gold/30 text-sm text-bodas-ink placeholder-bodas-muted/70 focus:outline-none focus:border-bodas-goldDark transition">
+                <textarea id="mural-msg" rows="2" required placeholder="Escreva sua homenagem ou voto para os 50 anos..."
+                          class="w-full px-4 py-3 rounded-2xl bg-bodas-ivory border border-bodas-gold/30 text-sm text-bodas-ink placeholder-bodas-muted/70 focus:outline-none focus:border-bodas-goldDark transition resize-none"></textarea>
+                <button type="submit"
+                        class="w-full py-3 rounded-full bg-bodas-cream hover:bg-bodas-gold/25 border border-bodas-gold/45 text-bodas-ink font-semibold text-xs tracking-wide flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-feather-pointed text-bodas-goldDark"></i>
+                    <span>Publicar no Livro de Ouro</span>
+                </button>
+            </form>
+
+            <!-- Lista de Homenagens com Coração Clicável -->
+            <div id="mural-lista" class="space-y-3">
+                <article class="bg-bodas-paper rounded-2xl border border-bodas-gold/25 p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-editorial font-normal text-[17px] text-bodas-ink">Mariana · Filha</span>
+                        <button type="button" onclick="curtirHomenagem(this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bodas-ivory border border-bodas-gold/25 text-xs text-bodas-goldDark cursor-pointer active:scale-90 transition">
+                            <i class="fa-solid fa-heart"></i> <span>18</span>
+                        </button>
+                    </div>
+                    <p class="text-sm text-bodas-muted leading-relaxed">
+                        "O amor de vocês dois foi sempre a nossa casa segura. Obrigada por nos ensinarem o valor da paciência, da mesa cheia e do cuidado diário!"
+                    </p>
+                </article>
+
+                <article class="bg-bodas-paper rounded-2xl border border-bodas-gold/25 p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-editorial font-normal text-[17px] text-bodas-ink">Lucas &amp; Sofia · Netos</span>
+                        <button type="button" onclick="curtirHomenagem(this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bodas-ivory border border-bodas-gold/25 text-xs text-bodas-goldDark cursor-pointer active:scale-90 transition">
+                            <i class="fa-solid fa-heart"></i> <span>14</span>
+                        </button>
+                    </div>
+                    <p class="text-sm text-bodas-muted leading-relaxed">
+                        "Vô e Vó, vocês são a prova viva de que amor bonito envelhece ficando ainda melhor. Mal podemos esperar pelo brinde!"
+                    </p>
+                </article>
+
+                <article class="bg-bodas-paper rounded-2xl border border-bodas-gold/25 p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-editorial font-normal text-[17px] text-bodas-ink">Paulo &amp; Tereza · Padrinhos de 1977</span>
+                        <button type="button" onclick="curtirHomenagem(this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bodas-ivory border border-bodas-gold/25 text-xs text-bodas-goldDark cursor-pointer active:scale-90 transition">
+                            <i class="fa-solid fa-heart"></i> <span>11</span>
+                        </button>
+                    </div>
+                    <p class="text-sm text-bodas-muted leading-relaxed">
+                        "Estávamos lá no altar em 1977 e é uma honra imensa estar juntos novamente cinquenta anos depois. Saúde e vida longa ao casal!"
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- RODAPÉ DISCRETO -->
+        <footer class="px-6 pt-6 pb-8 text-center space-y-1.5">
+            <span class="font-display text-xs tracking-[0.26em] text-bodas-goldDark uppercase block">
+                Antônio &amp; Clarice · 1977–2027
+            </span>
+            <p class="text-[11px] text-bodas-muted">
+                Convite Digital Interativo · Oppikofer Studio Web
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- TOAST FLUTUANTE ELEGANTE -->
+    <div id="toast-bodas" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-bodas-obsidian border border-bodas-gold/45 text-bodas-goldLight text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 whitespace-nowrap">
+        <i class="fa-solid fa-check mr-1.5"></i> <span id="toast-bodas-txt">Copiado!</span>
+    </div>
+
+    <!-- JAVASCRIPT DE INTERAÇÕES E ANIMAÇÕES -->
+    <script>
+        const TELEFONE_FAMILIA = '5511926834439';
+        const DATA_EVENTO_ISO = '2027-04-17T11:30:00-03:00';
+
+        // 1. CONVITE NOMINATIVO VIA URL (?convidado=Ana+e+Familia)
+        function inicializarConvidadoNominativo() {
+            const params = new URLSearchParams(window.location.search);
+            const nomeLink = (params.get('convidado') || '').trim();
+            if (!nomeLink) return;
+
+            const safe = nomeLink.replace(/[<>]/g, '');
+            const introTxt = document.getElementById('intro-saudacao-nominativa');
+            const heroTxt = document.getElementById('hero-convidado-texto');
+            const rsvpInput = document.getElementById('rsvp-nome');
+
+            if (introTxt) {
+                introTxt.textContent = `${safe}, reservamos um lugar muito especial para celebrarmos juntos.`;
+            }
+            if (heroTxt) {
+                heroTxt.innerHTML = `<strong class="text-bodas-goldDark font-semibold">${safe}</strong>, é uma imensa alegria contar com vocês na nossa celebração de 50 anos.`;
+            }
+            if (rsvpInput && !rsvpInput.value) {
+                rsvpInput.value = safe;
+            }
+        }
+        inicializarConvidadoNominativo();
+
+        // 2. MÚSICA & POEM OF GOLD SPARKLES
+        let musicaTocando = false;
+        function dispararBrilhoOuro(qtd = 42) {
+            if (typeof confetti !== 'function') return;
+            confetti({
+                particleCount: qtd,
+                spread: 68,
+                origin: { y: 0.56 },
+                colors: ['#E7C983', '#C8A252', '#FAF5EC', '#8E6A28'],
+                scalar: 0.75,
+                gravity: 0.65,
+                ticks: 180
+            });
+        }
+
+        function atualizarBotaoMusica() {
+            const icone = document.getElementById('iconeMusica');
+            const onda = document.getElementById('indicadorOnda');
+            if (icone) {
+                icone.innerHTML = musicaTocando
+                    ? '<i class="fa-solid fa-pause"></i>'
+                    : '<i class="fa-solid fa-music"></i>';
+            }
+            if (onda) onda.classList.toggle('hidden', !musicaTocando);
+        }
+
+        function toggleMusica() {
+            const audio = document.getElementById('audioCasal');
+            if (!audio) return;
+            if (musicaTocando) {
+                audio.pause();
+                musicaTocando = false;
+            } else {
+                audio.volume = 0.35;
+                audio.play().then(() => {
+                    musicaTocando = true;
+                    atualizarBotaoMusica();
+                }).catch(() => {});
+                musicaTocando = true;
+            }
+            atualizarBotaoMusica();
+        }
+
+        function liberarPaginaPrincipal() {
+            const overlay = document.getElementById('intro-overlay');
+            document.body.classList.remove('overflow-hidden', 'h-screen');
+            document.body.classList.add('invite-opened');
+            if (overlay) {
+                overlay.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                setTimeout(() => { overlay.style.display = 'none'; }, 700);
+            }
+        }
+
+        function abrirConviteBodas() {
+            const selo = document.getElementById('selo-medalha');
+            if (selo) selo.classList.add('is-opening');
+            dispararBrilhoOuro(48);
+
+            const audio = document.getElementById('audioCasal');
+            if (audio && !musicaTocando) {
+                audio.volume = 0.35;
+                audio.play().then(() => {
+                    musicaTocando = true;
+                    atualizarBotaoMusica();
+                }).catch(() => {});
+            }
+
+            setTimeout(liberarPaginaPrincipal, 420);
+        }
+
+        function entrarDireto() {
+            liberarPaginaPrincipal();
+        }
+
+        // 3. CONTAGEM REGRESSIVA + AGENDA (.ICS + GOOGLE)
+        function atualizarContagem() {
+            const alvo = new Date(DATA_EVENTO_ISO).getTime();
+            const agora = Date.now();
+            const diff = Math.max(0, alvo - agora);
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-dias').textContent = String(d).padStart(2, '0');
+            document.getElementById('cd-horas').textContent = String(h).padStart(2, '0');
+            document.getElementById('cd-min').textContent = String(m).padStart(2, '0');
+            document.getElementById('cd-seg').textContent = String(s).padStart(2, '0');
+        }
+        atualizarContagem();
+        setInterval(atualizarContagem, 1000);
+
+        (function setupGoogleCalendarLink() {
+            const link = document.getElementById('link-google-agenda');
+            if (!link) return;
+            const title = encodeURIComponent('Bodas de Ouro (50 Anos) — Antônio & Clarice');
+            const details = encodeURIComponent('Celebração de 50 anos de casamento de Antônio & Clarice. Renovação de votos às 11h30 seguido de almoço festivo.');
+            const location = encodeURIComponent('Villa Jardim Colonial - Alameda das Oliveiras, 480, Alto de Pinheiros, São Paulo');
+            link.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270417T143000Z/20270417T193000Z&details=${details}&location=${location}`;
+        })();
+
+        function toggleMenuAgenda() {
+            const menu = document.getElementById('menu-agenda');
+            const chev = document.getElementById('agenda-chevron');
+            if (!menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            if (chev) chev.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function baixarArquivoICS() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Oppikofer Studio Web//Bodas 50 Anos//PT-BR',
+                'BEGIN:VEVENT',
+                'UID:bodas50-antonio-clarice@oppikoferstudioweb',
+                'DTSTAMP:20261208T150000Z',
+                'DTSTART:20270417T143000Z',
+                'DTEND:20270417T193000Z',
+                'SUMMARY:Bodas de Ouro (50 Anos) — Antônio & Clarice',
+                'DESCRIPTION:Renovação de votos às 11h30 e almoço comemorativo dos 50 anos de casamento.',
+                'LOCATION:Villa Jardim Colonial - Alameda das Oliveiras, 480, Alto de Pinheiros, São Paulo',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'bodas-50-anos-antonio-clarice.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            notificarToast('Data salva no seu calendário!');
+        }
+
+        // 4. SLIDE INTERATIVO DE MEMÓRIAS (Clique nas abas + Swipe Touch no celular)
+        let slideMemoriaAtual = 0;
+        const TOTAL_SLIDES = 3;
+
+        function atualizarSlideMemoria() {
+            const track = document.getElementById('memories-track');
+            if (track) track.style.transform = `translate3d(-${slideMemoriaAtual * 100}%, 0, 0)`;
+
+            document.querySelectorAll('.mem-tab').forEach(btn => {
+                const idx = Number(btn.getAttribute('data-mem-tab'));
+                const ativo = idx === slideMemoriaAtual;
+                btn.className = ativo
+                    ? 'mem-tab py-2.5 px-2 rounded-xl font-display text-xs font-semibold tracking-wider transition cursor-pointer bg-bodas-obsidian text-bodas-goldLight shadow-sm'
+                    : 'mem-tab py-2.5 px-2 rounded-xl font-display text-xs font-semibold tracking-wider transition cursor-pointer text-bodas-muted hover:text-bodas-ink';
+            });
+
+            const dotsWrap = document.getElementById('memories-dots');
+            if (dotsWrap) {
+                Array.from(dotsWrap.children).forEach((dot, i) => {
+                    dot.className = i === slideMemoriaAtual
+                        ? 'w-5 h-1.5 rounded-full bg-bodas-goldDark transition-all'
+                        : 'w-1.5 h-1.5 rounded-full bg-bodas-gold/40 transition-all';
+                });
+            }
+        }
+
+        function irSlideMemoria(idx) {
+            slideMemoriaAtual = Math.max(0, Math.min(TOTAL_SLIDES - 1, idx));
+            atualizarSlideMemoria();
+        }
+
+        function moverSlideMemoria(delta) {
+            slideMemoriaAtual = (slideMemoriaAtual + delta + TOTAL_SLIDES) % TOTAL_SLIDES;
+            atualizarSlideMemoria();
+        }
+
+        (function setupTouchSwipeMemorias() {
+            const vp = document.getElementById('memories-viewport');
+            if (!vp) return;
+            let startX = 0;
+            vp.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+            vp.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].clientX - startX;
+                if (Math.abs(diff) > 42) moverSlideMemoria(diff < 0 ? 1 : -1);
+            }, { passive: true });
+        })();
+
+        // 5. TOAST, PRESENTEAR & ABRAÇO DIGITAL
+        let toastTimer = null;
+        function notificarToast(msg) {
+            const box = document.getElementById('toast-bodas');
+            const txt = document.getElementById('toast-bodas-txt');
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        function copiarTextoFeedback(texto, msgToast) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).then(() => notificarToast(msgToast)).catch(() => notificarToast(msgToast));
+            } else {
+                notificarToast(msgToast);
+            }
+        }
+
+        function enviarAbracoDigital() {
+            dispararBrilhoOuro(36);
+            notificarToast('Abraço enviado com carinho! Deixe um recado abaixo');
+            const mural = document.getElementById('sec-mural');
+            if (mural) {
+                setTimeout(() => mural.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+            }
+        }
+
+        function toggleMimoOpcional() {
+            const box = document.getElementById('mimo-opcional-box');
+            const chev = document.getElementById('mimo-chevron');
+            if (!box) return;
+            const willShow = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            if (chev) chev.style.transform = willShow ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function copiarPixHomenagem() {
+            dispararBrilhoOuro(24);
+            copiarTextoFeedback('bodas50@antonioeclarice.com.br', 'Chave copiada com carinho!');
+        }
+
+        // 6. CONFIRMAÇÃO DE PRESENÇA TÁTIL
+        let rsvpPresente = true;
+        let rsvpQtd = { adultos: 2, criancas: 0 };
+        const cuidadosSelecionados = new Set();
+
+        function selecionarPresenca(sim) {
+            rsvpPresente = sim;
+            const bSim = document.getElementById('btn-presenca-sim');
+            const bNao = document.getElementById('btn-presenca-nao');
+            const qWrap = document.getElementById('rsvp-quantidades-wrap');
+            const cWrap = document.getElementById('rsvp-cuidados-wrap');
+
+            bSim.className = sim
+                ? 'py-2.5 px-3 rounded-xl bg-bodas-obsidian text-bodas-goldLight text-xs font-semibold shadow-sm transition cursor-pointer'
+                : 'py-2.5 px-3 rounded-xl text-bodas-muted hover:text-bodas-ink text-xs font-semibold transition cursor-pointer';
+            bNao.className = !sim
+                ? 'py-2.5 px-3 rounded-xl bg-bodas-obsidian text-bodas-goldLight text-xs font-semibold shadow-sm transition cursor-pointer'
+                : 'py-2.5 px-3 rounded-xl text-bodas-muted hover:text-bodas-ink text-xs font-semibold transition cursor-pointer';
+
+            if (qWrap) qWrap.classList.toggle('hidden', !sim);
+            if (cWrap) cWrap.classList.toggle('hidden', !sim);
+        }
+
+        function alterarQtd(tipo, delta) {
+            const min = tipo === 'adultos' ? 1 : 0;
+            rsvpQtd[tipo] = Math.max(min, Math.min(12, rsvpQtd[tipo] + delta));
+            const el = document.getElementById(`qtd-${tipo}`);
+            if (el) el.textContent = String(rsvpQtd[tipo]);
+        }
+
+        function toggleCuidado(btn, label) {
+            if (cuidadosSelecionados.has(label)) {
+                cuidadosSelecionados.delete(label);
+                btn.className = 'cuidado-chip px-3 py-1.5 rounded-full bg-bodas-ivory border border-bodas-gold/30 text-xs text-bodas-muted hover:text-bodas-ink transition cursor-pointer';
+            } else {
+                cuidadosSelecionados.add(label);
+                btn.className = 'cuidado-chip px-3 py-1.5 rounded-full bg-bodas-obsidian border border-bodas-gold text-xs text-bodas-goldLight font-medium transition cursor-pointer';
+            }
+        }
+
+        function confirmarPresencaBodas(e) {
+            e.preventDefault();
+            const nome = (document.getElementById('rsvp-nome')?.value || '').trim();
+            if (!nome) return;
+
+            const btn = document.getElementById('btn-confirmar-rsvp');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Registrando...</span>';
+
+            setTimeout(() => {
+                const iconWrap = document.getElementById('rsvp-sucesso-icone');
+                const titulo = document.getElementById('rsvp-sucesso-titulo');
+                const msg = document.getElementById('rsvp-sucesso-msg');
+                const btnWa = document.getElementById('rsvp-btn-whatsapp');
+
+                let textoWa = '';
+                if (rsvpPresente) {
+                    if (iconWrap) {
+                        iconWrap.className = 'w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto shadow-inner';
+                        iconWrap.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    }
+                    titulo.textContent = 'Presença Confirmada!';
+                    const cTxt = rsvpQtd.criancas > 0 ? ` e ${rsvpQtd.criancas} criança(s)` : '';
+                    const cuidados = Array.from(cuidadosSelecionados);
+                    msg.textContent = `Que alegria, ${nome}! Registramos ${rsvpQtd.adultos} adulto(s)${cTxt} para as Bodas de Ouro.`;
+                    textoWa = `Olá! Aqui é *${nome}*. Confirmo nossa presença nas *Bodas de Ouro de Antônio & Clarice* (17/04/2027)!\n• Adultos: ${rsvpQtd.adultos}\n• Crianças: ${rsvpQtd.criancas}${cuidados.length ? '\n• Cuidados especiais: ' + cuidados.join(', ') : ''}`;
+                    dispararBrilhoOuro(55);
+                } else {
+                    if (iconWrap) {
+                        iconWrap.className = 'w-16 h-16 rounded-full bg-bodas-cream text-bodas-muted flex items-center justify-center text-2xl mx-auto shadow-inner';
+                        iconWrap.innerHTML = '<i class="fa-regular fa-envelope"></i>';
+                    }
+                    titulo.textContent = 'Resposta Registrada';
+                    msg.textContent = `Obrigado por avisar com carinho, ${nome}. Sentiremos sua falta nesse brinde especial.`;
+                    textoWa = `Olá! Aqui é *${nome}*. Infelizmente não conseguirei estar presente nas Bodas de Ouro de Antônio & Clarice, mas envio todo meu carinho ao casal!`;
+                }
+
+                if (btnWa) {
+                    btnWa.href = `https://wa.me/${TELEFONE_FAMILIA}?text=${encodeURIComponent(textoWa)}`;
+                }
+
+                document.getElementById('form-rsvp-bodas').classList.add('hidden');
+                document.getElementById('rsvp-sucesso').classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Confirmar Presença</span>';
+            }, 500);
+        }
+
+        function editarConfirmacao() {
+            document.getElementById('rsvp-sucesso').classList.add('hidden');
+            document.getElementById('form-rsvp-bodas').classList.remove('hidden');
+        }
+
+        // 7. MURAL DE HOMENAGENS INTERATIVO
+        function publicarHomenagem(e) {
+            e.preventDefault();
+            const autorEl = document.getElementById('mural-autor');
+            const msgEl = document.getElementById('mural-msg');
+            const lista = document.getElementById('mural-lista');
+            if (!autorEl || !msgEl || !lista) return;
+
+            const autor = autorEl.value.trim();
+            const msg = msgEl.value.trim();
+            if (!autor || !msg) return;
+
+            const card = document.createElement('article');
+            card.className = 'bg-bodas-paper rounded-2xl border border-bodas-gold p-4 shadow-sm card-new-tribute';
+
+            const topo = document.createElement('div');
+            topo.className = 'flex items-center justify-between gap-2 mb-1.5';
+
+            const nomeSpan = document.createElement('span');
+            nomeSpan.className = 'font-editorial font-normal text-[17px] text-bodas-ink';
+            nomeSpan.textContent = autor;
+
+            const likeBtn = document.createElement('button');
+            likeBtn.type = 'button';
+            likeBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bodas-ivory border border-bodas-gold/25 text-xs text-bodas-goldDark cursor-pointer active:scale-90 transition';
+            likeBtn.innerHTML = '<i class="fa-solid fa-heart"></i> <span>1</span>';
+            likeBtn.onclick = function () { curtirHomenagem(this); };
+
+            topo.appendChild(nomeSpan);
+            topo.appendChild(likeBtn);
+
+            const p = document.createElement('p');
+            p.className = 'text-sm text-bodas-muted leading-relaxed';
+            p.textContent = `"${msg}"`;
+
+            card.appendChild(topo);
+            card.appendChild(p);
+            lista.prepend(card);
+
+            autorEl.value = '';
+            msgEl.value = '';
+            dispararBrilhoOuro(24);
+            notificarToast('Homenagem publicada no Livro de Ouro!');
+        }
+
+        function curtirHomenagem(btn) {
+            const countEl = btn.querySelector('span');
+            const iconEl = btn.querySelector('i');
+            if (!countEl) return;
+            const liked = btn.dataset.liked === '1';
+            const atual = parseInt(countEl.textContent || '0', 10);
+            if (liked) {
+                btn.dataset.liked = '0';
+                countEl.textContent = String(Math.max(0, atual - 1));
+                btn.classList.remove('bg-bodas-gold/20', 'border-bodas-gold');
+            } else {
+                btn.dataset.liked = '1';
+                countEl.textContent = String(atual + 1);
+                btn.classList.add('bg-bodas-gold/20', 'border-bodas-gold');
+                if (iconEl) {
+                    iconEl.classList.remove('heart-pop');
+                    void iconEl.offsetWidth;
+                    iconEl.classList.add('heart-pop');
+                }
+            }
+        }
+
+        // 8. SCROLL REVEAL + PROGRESSO DO FIO DOURADO DA JORNADA
+        (function iniciarAnimacoesRolagem() {
+            const els = document.querySelectorAll('.reveal-up');
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+                els.forEach(el => obs.observe(el));
+            } else {
+                els.forEach(el => el.classList.add('is-visible'));
+            }
+
+            const wrapper = document.getElementById('timeline-wrapper');
+            const fill = document.getElementById('timeline-gold-fill');
+            if (wrapper && fill) {
+                const syncTimeline = () => {
+                    const rect = wrapper.getBoundingClientRect();
+                    const viewH = window.innerHeight || 800;
+                    const progress = Math.max(0, Math.min(1, (viewH * 0.72 - rect.top) / Math.max(1, rect.height)));
+                    fill.style.height = `${Math.round(progress * 100)}%`;
+                };
+                window.addEventListener('scroll', syncTimeline, { passive: true });
+                syncTimeline();
+            }
+        })();
+    </script>
+
+    <!-- Barra Discreta de Portfólio Oppikofer -->
+    <script src="https://oppikoferstudioweb.vercel.app/Assets/demo-bar.js"
+            data-modelo="Convite Bodas de Ouro (Antônio &amp; Clarice)"
+            data-mensagem="Olá, equipe da Oppikofer Studio Web! Estava vendo o modelo de Convite Digital de Bodas de Ouro (50 Anos) e quero um convite interativo parecido para o nosso evento."
+            defer></script>
+</body>
+</html>
