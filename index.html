@@ -259,13 +259,13 @@
                     class="relative w-11 h-11 rounded-full bg-bodas-paper/95 backdrop-blur-md border border-bodas-gold/55 shadow-lg text-bodas-goldDark flex items-center justify-center text-sm transition hover:scale-105 active:scale-95 cursor-pointer"
                     aria-label="Alternar música de fundo" title="Trilha instrumental">
                 <span id="iconeMusica"><i class="fa-solid fa-music"></i></span>
-                <span id="indicadorOnda" class="hidden absolute -top-0.5 -right-0.5 flex h-3 w-3">
+                <span id="indicadorOnda" class="hidden absolute -top-0.5 -right-0.5 h-3 w-3">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-bodas-gold opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-3 w-3 bg-bodas-goldDark"></span>
                 </span>
             </button>
             <!-- Trilha instrumental: "Heartwarming" — Kevin MacLeod (incompetech.com), CC BY 4.0 -->
-            <audio id="audioCasal" loop preload="auto">
+            <audio id="audioCasal" loop preload="metadata">
                 <source src="musica-bodas.mp3" type="audio/mpeg">
             </audio>
         </div>
@@ -349,7 +349,7 @@
                             <i id="agenda-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
                         </button>
 
-                        <div id="menu-agenda" class="hidden mt-3 flex items-center justify-center gap-2.5 flex-wrap">
+                        <div id="menu-agenda" class="hidden mt-3 items-center justify-center gap-2.5 flex-wrap">
                             <a id="link-google-agenda" href="#" target="_blank" rel="noopener noreferrer"
                                onclick="notificarToast('Abrindo Google Agenda...')"
                                class="px-4 py-2.5 rounded-full bg-bodas-paper border border-bodas-gold/45 text-bodas-ink text-xs font-medium inline-flex items-center gap-1.5 shadow-sm active:scale-95 transition">
@@ -537,12 +537,12 @@
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5">
-                    <a href="https://maps.google.com/?q=Alto+de+Pinheiros+Sao+Paulo" target="_blank" rel="noopener noreferrer"
+                    <a href="https://maps.google.com/?q=Alameda+das+Oliveiras,+480,+Alto+de+Pinheiros,+Sao+Paulo" target="_blank" rel="noopener noreferrer"
                        class="py-3.5 px-3 rounded-2xl bg-bodas-obsidian hover:bg-bodas-espresso text-bodas-goldLight text-xs font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
                         <i class="fa-solid fa-location-dot"></i>
                         <span>Google Maps</span>
                     </a>
-                    <a href="https://waze.com/ul?q=Alto+de+Pinheiros+Sao+Paulo" target="_blank" rel="noopener noreferrer"
+                    <a href="https://waze.com/ul?q=Alameda+das+Oliveiras+480+Alto+de+Pinheiros+Sao+Paulo" target="_blank" rel="noopener noreferrer"
                        class="py-3.5 px-3 rounded-2xl bg-bodas-cream hover:bg-bodas-gold/25 border border-bodas-gold/40 text-bodas-ink text-xs font-semibold flex items-center justify-center gap-2 active:scale-95 transition">
                         <i class="fa-brands fa-waze text-sm text-bodas-goldDark"></i>
                         <span>Abrir no Waze</span>
@@ -588,7 +588,7 @@
 
                 <button type="button" onclick="enviarAbracoDigital()"
                         class="w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-bodas-gold to-bodas-goldLight text-bodas-obsidian font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md active:scale-95 transition cursor-pointer">
-                    <i class="fa-solid fa-sparkles"></i>
+                    <i class="fa-solid fa-hand-holding-heart"></i>
                     <span>Enviar um Abraço ao Casal</span>
                 </button>
 
@@ -803,6 +803,11 @@
             <p class="text-[11px] text-bodas-muted">
                 Convite Digital Interativo · Oppikofer Studio Web
             </p>
+            <div class="pt-1">
+                <a href="save-the-date.html" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-bodas-goldDark hover:underline underline-offset-4 transition">
+                    Ver Save the Date
+                </a>
+            </div>
         </footer>
 
     </div>
@@ -817,13 +822,14 @@
         const TELEFONE_FAMILIA = '5511926834439';
         const DATA_EVENTO_ISO = '2027-04-17T11:30:00-03:00';
 
-        // 1. CONVITE NOMINATIVO VIA URL (?convidado=Ana+e+Familia)
+        // 1. CONVITE NOMINATIVO VIA URL (?convidado=Ana+e+Familia ou ?nome=...)
         function inicializarConvidadoNominativo() {
             const params = new URLSearchParams(window.location.search);
-            const nomeLink = (params.get('convidado') || '').trim();
+            const nomeLink = (params.get('convidado') || params.get('nome') || '').trim();
             if (!nomeLink) return;
 
             const safe = nomeLink.replace(/[<>]/g, '');
+            if (!safe) return;
             const introTxt = document.getElementById('intro-saudacao-nominativa');
             const heroTxt = document.getElementById('hero-convidado-texto');
             const rsvpInput = document.getElementById('rsvp-nome');
@@ -832,7 +838,13 @@
                 introTxt.textContent = `${safe}, reservamos um lugar muito especial para celebrarmos juntos.`;
             }
             if (heroTxt) {
-                heroTxt.innerHTML = `<strong class="text-bodas-goldDark font-semibold">${safe}</strong>, é uma imensa alegria contar com vocês na nossa celebração de 50 anos.`;
+                const strong = document.createElement('strong');
+                strong.className = 'text-bodas-goldDark font-semibold';
+                strong.textContent = safe;
+                heroTxt.replaceChildren(
+                    strong,
+                    document.createTextNode(', é uma imensa alegria contar com vocês na nossa celebração de 50 anos.')
+                );
             }
             if (rsvpInput && !rsvpInput.value) {
                 rsvpInput.value = safe;
@@ -863,7 +875,10 @@
                     ? '<i class="fa-solid fa-pause"></i>'
                     : '<i class="fa-solid fa-music"></i>';
             }
-            if (onda) onda.classList.toggle('hidden', !musicaTocando);
+            if (onda) {
+                onda.classList.toggle('hidden', !musicaTocando);
+                onda.classList.toggle('flex', musicaTocando);
+            }
         }
 
         function toggleMusica() {
@@ -872,17 +887,20 @@
             if (musicaTocando) {
                 audio.pause();
                 musicaTocando = false;
+                atualizarBotaoMusica();
             } else {
                 audio.volume = 0.35;
                 audio.play().then(() => {
                     musicaTocando = true;
                     atualizarBotaoMusica();
-                }).catch(() => {});
-                musicaTocando = true;
+                }).catch(() => {
+                    musicaTocando = false;
+                    atualizarBotaoMusica();
+                });
             }
-            atualizarBotaoMusica();
         }
 
+        let conviteAberto = false;
         function liberarPaginaPrincipal() {
             const overlay = document.getElementById('intro-overlay');
             document.body.classList.remove('overflow-hidden', 'h-screen');
@@ -894,6 +912,9 @@
         }
 
         function abrirConviteBodas() {
+            if (conviteAberto) return;
+            conviteAberto = true;
+
             const selo = document.getElementById('selo-medalha');
             if (selo) selo.classList.add('is-opening');
             dispararBrilhoOuro(48);
@@ -904,13 +925,18 @@
                 audio.play().then(() => {
                     musicaTocando = true;
                     atualizarBotaoMusica();
-                }).catch(() => {});
+                }).catch(() => {
+                    musicaTocando = false;
+                    atualizarBotaoMusica();
+                });
             }
 
             setTimeout(liberarPaginaPrincipal, 420);
         }
 
         function entrarDireto() {
+            if (conviteAberto) return;
+            conviteAberto = true;
             liberarPaginaPrincipal();
         }
 
@@ -947,7 +973,8 @@
             const chev = document.getElementById('agenda-chevron');
             if (!menu) return;
             const willOpen = menu.classList.contains('hidden');
-            menu.classList.toggle('hidden');
+            menu.classList.toggle('hidden', !willOpen);
+            menu.classList.toggle('flex', willOpen);
             if (chev) chev.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
@@ -976,7 +1003,7 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
             notificarToast('Data salva no seu calendário!');
         }
 
@@ -1043,11 +1070,36 @@
             }, 2600);
         }
 
+        function copiarViaFallback(texto) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = texto;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, texto.length);
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
         function copiarTextoFeedback(texto, msgToast) {
+            const onFallback = () => {
+                if (copiarViaFallback(texto)) {
+                    notificarToast(msgToast);
+                } else {
+                    notificarToast('Não foi possível copiar automaticamente.');
+                }
+            };
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(texto).then(() => notificarToast(msgToast)).catch(() => notificarToast(msgToast));
+                navigator.clipboard.writeText(texto).then(() => notificarToast(msgToast)).catch(onFallback);
             } else {
-                notificarToast(msgToast);
+                onFallback();
             }
         }
 

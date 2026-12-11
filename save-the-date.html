@@ -122,12 +122,12 @@
                     class="relative w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-bodas-gold/40 text-bodas-goldLight flex items-center justify-center text-xs transition active:scale-95 cursor-pointer"
                     aria-label="Ouvir trilha instrumental" title="Trilha instrumental opcional">
                 <span id="icone-musica-std"><i class="fa-solid fa-music"></i></span>
-                <span id="onda-musica-std" class="hidden absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+                <span id="onda-musica-std" class="hidden absolute -top-0.5 -right-0.5 h-2.5 w-2.5">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-bodas-goldLight opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-bodas-gold"></span>
                 </span>
             </button>
-            <audio id="audio-std" loop preload="none">
+            <audio id="audio-std" loop preload="metadata">
                 <source src="musica-bodas.mp3" type="audio/mpeg">
             </audio>
         </header>
@@ -184,7 +184,7 @@
                     <i id="std-agenda-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
                 </button>
 
-                <div id="std-agenda-opcoes" class="hidden grid grid-cols-2 gap-2.5">
+                <div id="std-agenda-opcoes" class="hidden grid-cols-2 gap-2.5">
                     <a id="std-google-link" href="#" target="_blank" rel="noopener noreferrer"
                        onclick="onDataSalva('Abrindo Google Agenda...')"
                        class="py-3 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-bodas-gold/40 text-bodas-ivory text-xs font-medium inline-flex items-center justify-center gap-1.5 backdrop-blur-md transition active:scale-95">
@@ -214,15 +214,22 @@
     <script>
         const DATA_EVENTO_ISO = '2027-04-17T11:30:00-03:00';
 
-        // 1. Saudação Nominativa via Link (?convidado=Ana+e+Familia)
+        // 1. Saudação Nominativa via Link (?convidado=Ana+e+Familia ou ?nome=...)
         (function initConvidado() {
             const params = new URLSearchParams(window.location.search);
-            const nome = (params.get('convidado') || '').trim();
+            const nome = (params.get('convidado') || params.get('nome') || '').trim();
             if (!nome) return;
             const safe = nome.replace(/[<>]/g, '');
+            if (!safe) return;
             const el = document.getElementById('std-saudacao');
             if (el) {
-                el.innerHTML = `<strong class="text-bodas-goldLight font-semibold">${safe}</strong>, reservem esta data para celebrar conosco 50 anos de história.`;
+                const strong = document.createElement('strong');
+                strong.className = 'text-bodas-goldLight font-semibold';
+                strong.textContent = safe;
+                el.replaceChildren(
+                    strong,
+                    document.createTextNode(', reservem esta data para celebrar conosco 50 anos de história.')
+                );
             }
         })();
 
@@ -251,7 +258,8 @@
             const chev = document.getElementById('std-agenda-chevron');
             if (!box) return;
             const abrindo = box.classList.contains('hidden');
-            box.classList.toggle('hidden');
+            box.classList.toggle('hidden', !abrindo);
+            box.classList.toggle('grid', abrindo);
             if (chev) chev.style.transform = abrindo ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
@@ -312,28 +320,39 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
             onDataSalva('Data salva no seu calendário!');
         }
 
         // 4. Música Opcional Discreta
         let tocando = false;
-        function toggleMusicaSTD() {
-            const audio = document.getElementById('audio-std');
+        function syncMusicaSTD() {
             const icone = document.getElementById('icone-musica-std');
             const onda = document.getElementById('onda-musica-std');
+            if (icone) icone.innerHTML = tocando ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-music"></i>';
+            if (onda) {
+                onda.classList.toggle('hidden', !tocando);
+                onda.classList.toggle('flex', tocando);
+            }
+        }
+        function toggleMusicaSTD() {
+            const audio = document.getElementById('audio-std');
             if (!audio) return;
 
             if (tocando) {
                 audio.pause();
                 tocando = false;
+                syncMusicaSTD();
             } else {
                 audio.volume = 0.35;
-                audio.play().catch(() => {});
-                tocando = true;
+                audio.play().then(() => {
+                    tocando = true;
+                    syncMusicaSTD();
+                }).catch(() => {
+                    tocando = false;
+                    syncMusicaSTD();
+                });
             }
-            if (icone) icone.innerHTML = tocando ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-music"></i>';
-            if (onda) onda.classList.toggle('hidden', !tocando);
         }
     </script>
 
